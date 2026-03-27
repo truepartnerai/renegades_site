@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marketing Renegades — Stop Begging Realtors. Start Running Ads.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --border: #2a2a2a;
+    --orange: #f97316;
+    --orange-dim: #c45d0e;
+    --orange-glow: rgba(249,115,22,0.15);
+    --white: #f5f0eb;
+    --gray: #888;
+    --light-gray: #ccc;
+    --red: #dc2626;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border-radius: 3px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: #fb923c !important; color: var(--black) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(249,115,22,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,115,22,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(249,115,22,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  h1 .accent { color: var(--orange); }
+  h1 .strike {
+    text-decoration: line-through;
+    color: var(--gray);
+    text-decoration-color: var(--red);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--light-gray);
+    max-width: 560px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.65s;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid var(--orange);
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--orange);
+    box-shadow: 0 0 30px rgba(249,115,22,0.3);
+  }
+
+  .btn-ghost {
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 3px;
+    text-decoration: none;
+    border: 2px solid var(--border);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--gray); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 48px; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* PROBLEM SECTION */
+  #problem {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .problem-list {
+    list-style: none;
+    margin-top: 32px;
+  }
+
+  .problem-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--light-gray);
+    font-size: 1.05rem;
+  }
+
+  .problem-list li::before {
+    content: '✗';
+    color: var(--red);
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .problem-quote {
+    background: var(--dark2);
+    border-left: 4px solid var(--orange);
+    padding: 36px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .problem-quote p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--white);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .quote-attr {
+    font-size: 0.85rem;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* MACHINE SECTION */
+  #machine { background: var(--black); }
+
+  .machine-intro {
+    max-width: 700px;
+    margin-bottom: 72px;
+  }
+
+  .machine-intro p {
+    color: var(--light-gray);
+    font-size: 1.15rem;
+    margin-top: 20px;
+    line-height: 1.8;
+  }
+
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .tier {
+    background: var(--dark);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .tier:hover { background: var(--dark2); }
+
+  .tier-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(249,115,22,0.12);
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+
+  .tier:hover .tier-number { color: rgba(249,115,22,0.2); }
+
+  .tier-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .tier h3 { margin-bottom: 16px; }
+
+  .tier p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .tier-metric {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  .tier-metric span {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  /* PROOF SECTION */
+  #proof {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .proof-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .proof-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+  }
+
+  .proof-card blockquote {
+    font-size: 1rem;
+    color: var(--light-gray);
+    line-height: 1.75;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .proof-author {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proof-role {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* ABOUT SECTION */
+  #about { background: var(--black); }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-badge {
+    display: inline-block;
+    background: var(--orange-glow);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--orange);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .about-layout p {
+    color: var(--light-gray);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .credentials {
+    list-style: none;
+    margin-top: 32px;
+  }
+
+  .credentials li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--light-gray);
+  }
+
+  .credentials li::before {
+    content: '→';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .about-highlight {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-highlight h3 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+
+  .highlight-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .highlight-label {
+    font-size: 0.82rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* PRICING */
+  #pricing { background: var(--dark); border-top: 1px solid var(--border); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .pricing-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, rgba(249,115,22,0.08) 0%, var(--dark2) 60%);
+  }
+
+  .pricing-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--orange);
+    color: var(--black);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    padding: 6px 48px;
+    transform: rotate(45deg);
+    transform-origin: center;
+  }
+
+  .pricing-tier-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .pricing-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .price-dollar {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gray);
+  }
+
+  .price-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .price-period {
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  .price-note {
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  .price-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 0.95rem;
+    color: var(--light-gray);
+  }
+
+  .feature-list li::before {
+    content: '✓';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .founding-note {
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.3);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    color: var(--orange);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  /* CTA */
+  #cta { 
+    background: var(--black);
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-inner h2 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 24px;
+  }
+
+  .cta-inner p {
+    font-size: 1.15rem;
+    color: var(--light-gray);
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .problem-layout,
+    .about-layout { grid-template-columns: 1fr; gap: 48px; }
+    .tiers { grid-template-columns: 1fr; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    footer { flex-direction: column; align-items: flex-start; padding: 36px 24px; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Marketing<span>Renegades</span></a>
+  <ul class="nav-links">
+    <li><a href="#machine">The Machine</a></li>
+    <li><a href="#proof">Results</a></li>
+    <li><a href="#about">About Darin</a></li>
+    <li><a href="#pricing">Join</a></li>
+    <li><a href="#pricing" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">For Independent Mortgage Brokers</div>
+    <h1>
+      <span class="strike">Beg</span> Realtors.<br>
+      <span class="accent">Run Ads.</span><br>
+      Own Your<br>Business.
+    </h1>
+    <p class="hero-sub">
+      The Renegade Ad Machine turns Facebook into your personal lead engine — 
+      no cold calls, no coffee meetings, no referral dependency. 
+      Just a system that works while you sleep.
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Join the Renegades →</a>
+      <a href="#machine" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Members in the Community</div>
+      </div>
+      <div>
+        <div class="stat-num">$0.07</div>
+        <div class="stat-label">Cost Per Video View Target</div>
+      </div>
+      <div>
+        <div class="stat-num">90</div>
+        <div class="stat-label">Days to Full Machine Maturity</div>
+      </div>
+      <div>
+        <div class="stat-num">$299</div>
+        <div class="stat-label">All-In Monthly. Locked Forever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="problem-layout">
+      <div class="reveal">
+        <div class="section-tag">The Problem</div>
+        <h2>The Referral Trap Is a Dead End.</h2>
+        <ul class="problem-list">
+          <li>Your income disappears the moment a Realtor stops calling</li>
+          <li>You're grinding coffee meetings for leads that aren't really yours</li>
+          <li>You can't scale what you can't control</li>
+          <li>Your best clients come from relationships — not systems</li>
+          <li>You're always one bad quarter away from starting over</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="problem-quote">
+          <p>"I lived this problem for 25 years. Begging Realtors, grinding referrals, praying the phone would ring. I finally asked a simple question: Can a mortgage brokerage run entirely on Facebook ads? The answer changed everything."</p>
+          <div class="quote-attr">— Darin Rhodes, Founder · Marketing Renegades</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINE -->
+<section id="machine">
+  <div class="section-inner">
+    <div class="machine-intro reveal">
+      <div class="section-tag">The Solution</div>
+      <h2>The Renegade Ad Machine</h2>
+      <p>A three-tier Facebook advertising system purpose-built for independent mortgage brokers. 
+      It builds an invisible list of warm prospects, nurtures them automatically, 
+      and converts them into booked appointments — all without a single cold call.</p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="tier-number">01</div>
+        <div class="tier-label">Tier One</div>
+        <h3>Thunderdome</h3>
+        <p>Run $10/day video view campaigns to cold audiences. Build your invisible list of engaged prospects who self-identify by watching 25%+ of your content.</p>
+        <div class="tier-metric">
+          <span>$0.07–$0.50</span>
+          Target Cost Per 25% View
+        </div>
+      </div>
+      <div class="tier reveal">
+        <div class="tier-number">02</div>
+        <div class="tier-label">Tier Two</div>
+        <h3>The Forge</h3>
+        <p>Retarget your warm video viewers only. Run educational, value-packed content that builds 7 hours of trust before they ever talk to you.</p>
+        <div class="tier-metric">
+          <span>Warm Audience Only</span>
+          Never Touch Cold Traffic
+        </div>
+      </div>
+      <div class="tier reveal">
+        <div class="tier-number">03</div>
+        <div class="tier-label">Tier Three</div>
+        <h3>The Payload</h3>
+        <p>Convert warm prospects into leads with a targeted offer — rate check, free playbook, or webinar. TruePartnerAI fires an SMS within 60 seconds of every submission.</p>
+        <div class="tier-metric">
+          <span>$15–$35 CPL</span>
+          Target Cost Per Lead (Warm)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Real Results</div>
+      <h2>Brokers Who Stopped Begging.</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <blockquote>"I've been in mortgage for 14 years and always thought paid ads were for the big guys. Darin showed me a $10/day campaign that built my list faster than any Realtor relationship I've ever had."</blockquote>
+        <div class="proof-author">Mike T.</div>
+        <div class="proof-role">Independent Broker · Salt Lake City, UT</div>
+      </div>
+      <div class="proof-card reveal">
+        <blockquote>"The TruePartnerAI software alone is worth the price. The 60-second SMS automation changed my contact rate overnight. I'm booking calls I would have lost before."</blockquote>
+        <div class="proof-author">Jessica R.</div>
+        <div class="proof-role">Mortgage Broker · Phoenix, AZ</div>
+      </div>
+      <div class="proof-card reveal">
+        <blockquote>"I was skeptical. Now I'm running ads, getting leads, and for the first time in 8 years I don't feel like my business could disappear if one top Realtor leaves me."</blockquote>
+        <div class="proof-author">Brandon K.</div>
+        <div class="proof-role">Independent Broker · Denver, CO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="reveal">
+        <div class="section-tag">About Darin</div>
+        <h2>I'm Not a Guru. I'm the Case Study.</h2>
+        <p>I spent 25 years trapped in the same referral dependency I now help brokers escape. 
+        I wasn't teaching theory — I was living the problem. Then I started running my own brokerage on Facebook ads and documented every result.</p>
+        <p>Now TruePartner Home Loans is the live, ongoing proof that the system works. 
+        Every ad campaign, every lead cost, every closed loan — all of it becomes training material for Renegades members.</p>
+        <p>When you join, you're not getting a course from someone who read about ads. 
+        You're getting a playbook from someone running them right now.</p>
+        <ul class="credentials">
+          <li>25+ years in mortgage, independent broker since 2019</li>
+          <li>BYU Advertising Graduate</li>
+          <li>Frank Kern SANDOR Certified</li>
+          <li>5 years as ecclesiastical Bishop — trained coach and group facilitator</li>
+          <li>Currently running the RAM system live at TruePartner Home Loans</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="about-highlight">
+          <div class="section-tag">The Live Case Study</div>
+          <div class="highlight-num">$400</div>
+          <div class="highlight-label">Target Cost Per Closed Loan</div>
+          <div class="highlight-num">10:1</div>
+          <div class="highlight-label">Target ROAS at $4K/Month Ad Spend</div>
+          <div class="highlight-num">60sec</div>
+          <div class="highlight-label">SMS Response Time on Every Lead</div>
+          <div class="highlight-num">90</div>
+          <div class="highlight-label">Days to Machine Maturity</div>
+          <p style="color:var(--gray);font-size:0.85rem;margin-top:16px;line-height:1.7;">
+            These aren't projections from a whiteboard. 
+            This is the target we're working toward in real time — and you'll see every number, win, and loss along the way.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Offer</div>
+      <h2>Two Ways In. One Machine.</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier-name">Entry</div>
+        <h3>Renegades Membership</h3>
+        <div class="price-amount">
+          <span class="price-dollar">$</span>
+          <span class="price-num">299</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-note">Founding member pricing — locks forever. Raises when the full course launches.</div>
+        <div class="founding-note">
+          🔒 Founding Member Rate — You lock this price permanently. When we hit 50 members, pricing increases.
+        </div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li>TruePartnerAI (white-label HighLevel) — full CRM, automations, SMS, social publishing</li>
+          <li>Renegades Insiders private community</li>
+          <li>Weekly group coaching + mastermind call</li>
+          <li>The Renegade Ad Machine curriculum</li>
+          <li>Dog Whistle video script framework</li>
+          <li>30-day onboarding sprint + ad templates</li>
+          <li>Live case study access — real numbers from Darin's brokerage</li>
+        </ul>
+        <a href="#" class="btn-primary" style="width:100%;text-align:center;">Join as Founding Member →</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-tier-name">Private Coaching</div>
+        <h3>No Fear Club</h3>
+        <div class="price-amount">
+          <span class="price-dollar">$</span>
+          <span class="price-num">2,000</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-note">Capped at 10 clients. Opens when Renegades hits 50 members.</div>
+        <div class="founding-note" style="background:rgba(249,115,22,0.12);">
+          ⚡ Waitlist is open now — spots filled in order of signup.
+        </div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li>Everything in Renegades Membership</li>
+          <li>1:1 weekly strategy call with Darin</li>
+          <li>Direct access for feedback on ads, copy, and creative</li>
+          <li>Done-with-you campaign setup and review</li>
+          <li>Priority support — 24-hour response guarantee</li>
+          <li>Quarterly in-person mastermind (No Fear Club only)</li>
+          <li>First access to new systems, tools, and modules</li>
+        </ul>
+        <a href="#" class="btn-primary" style="width:100%;text-align:center;background:var(--white);color:var(--black);border-color:var(--white);">Join the Waitlist →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="cta-inner reveal">
+      <div class="section-tag" style="justify-content:center;">Ready to Run?</div>
+      <h2>Stop Waiting on Realtors to Call.</h2>
+      <p>150+ independent brokers are already in the community. 
+      Founding member pricing closes when we hit 50 paying members. 
+      The machine is ready — are you?</p>
+      <a href="#pricing" class="btn-primary" style="font-size:1.15rem;padding:20px 52px;">Join Marketing Renegades →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Marketing<span>Renegades</span></a>
+  <ul class="footer-links">
+    <li><a href="#machine">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#">Skool Community</a></li>
+  </ul>
+  <p>© 2026 Marketing Renegades · A TruePartnerAI Company</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in tier/card grids
+  document.querySelectorAll('.tiers, .proof-grid, .pricing-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.12}s`;
+    });
+  });
+</script>
+</body>
+</html>
